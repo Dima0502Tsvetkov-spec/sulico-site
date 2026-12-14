@@ -5,13 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0a09">
   <title>Ресторан Suliko Belucci — грузинская и итальянская кухня в Воронеже</title>
-  <meta name="description" content="Грузинская и итальянская кухня. Доставка еды. Вкуснейшие хинкали и хачапури, пицца и салаты! Ресторан и открытая веранда в центре Воронежа, ул. Плехановская, 6. Ежедневно с 11:00 до 23:00.">
-  <meta name="keywords" content="доставка, еда, хинкали, хачапури, пицца, ресторан, воронеж">
+  <!-- Базовый URL сайта. При переезде на другой домен замените его здесь и во всех абсолютных ссылках ниже:
+       og:url, og:image, twitter:image, JSON-LD (url, image). -->
+  <meta name="description" content="Грузинская и итальянская кухня в центре Воронежа: хинкали, хачапури, пицца, салаты. Ресторан и открытая веранда, Плехановская, 6. Ежедневно с 11:00 до 23:00.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Suliko Belucci — ресторан грузинской и итальянской кухни">
-  <meta property="og:description" content="Ресторан и открытая веранда. Воронеж, ул. Плехановская, 6. Бронирование столов: +7 (920) 427-44-44">
-  <meta property="og:image" content="images/hero-1.jpg">
+  <meta property="og:description" content="Грузинская и итальянская кухня в центре Воронежа: хинкали, хачапури, пицца, салаты. Ресторан и открытая веранда, Плехановская, 6. Ежедневно с 11:00 до 23:00.">
+  <meta property="og:url" content="https://dima0502tsvetkov-spec.github.io/suliko-site/">
+  <meta property="og:image" content="https://dima0502tsvetkov-spec.github.io/suliko-site/images/hero-1.jpg">
+  <meta property="og:image:alt" content="Ресторан Suliko Belucci в Воронеже">
   <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Suliko Belucci — ресторан грузинской и итальянской кухни">
+  <meta name="twitter:description" content="Грузинская и итальянская кухня в центре Воронежа: хинкали, хачапури, пицца, салаты. Ресторан и открытая веранда, Плехановская, 6. Ежедневно с 11:00 до 23:00.">
+  <meta name="twitter:image" content="https://dima0502tsvetkov-spec.github.io/suliko-site/images/hero-1.jpg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0a09'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23c9a25e' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 
@@ -28,6 +35,7 @@
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "Suliko Belucci",
+    "url": "https://dima0502tsvetkov-spec.github.io/suliko-site/",
     "servesCuisine": ["Грузинская", "Итальянская"],
     "telephone": "+7 (920) 427-44-44",
     "address": {
@@ -37,7 +45,7 @@
       "postalCode": "394018",
       "addressCountry": "RU"
     },
-    "image": "images/hero-1.webp",
+    "image": "https://dima0502tsvetkov-spec.github.io/suliko-site/images/hero-1.webp",
     "openingHours": ["Mo-Su 11:00-23:00"]
   }
   </script>
@@ -266,10 +274,24 @@
 
         <figure class="booking__scheme reveal">
           <div class="booking__scheme-frame js-lb" data-src="images/hall-scheme.webp" data-title="Схема залов" data-caption="Схема залов с номерами столов: 1-й зал, 2-й зал, веранда.">
-            <img class="js-lazy"  alt="Схема залов ресторана с номерами столов" width="1600" height="1600" decoding="async" data-src="images/hall-scheme.webp">
+            <div class="scheme-stage">
+              <img class="js-lazy" alt="Схема залов ресторана с номерами столов" width="1063" height="1415" decoding="async" data-src="images/hall-scheme.webp">
+              <div class="scheme-hots" id="schemeHots" role="group" aria-label="Столы на схеме залов"></div>
+            </div>
             <button class="gallery__hit" type="button" aria-label="Открыть схему залов крупнее"></button>
           </div>
-          <figcaption class="booking__caption">Схема залов с номерами столов — нажмите, чтобы увеличить</figcaption>
+          <figcaption class="booking__caption">Нажмите на стол, чтобы выбрать его, или на схему — чтобы увеличить.</figcaption>
+
+          <div class="scheme-pick" id="schemePick" hidden>
+            <p class="scheme-pick__title" id="schemePickTitle" role="status"></p>
+            <p class="scheme-pick__hint">Назовите номер стола администратору</p>
+            <p class="scheme-pick__status" id="schemeCopyStatus" role="status"></p>
+            <div class="scheme-pick__actions">
+              <a class="btn btn--gold btn--sm" href="tel:+79204274444">Позвонить и забронировать</a>
+              <button class="btn btn--ghost btn--sm" type="button" id="schemeCopy">Скопировать номер стола</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="schemeReset">Сбросить</button>
+            </div>
+          </div>
         </figure>
       </div>
     </section>
@@ -279,7 +301,7 @@
       <div class="container">
         <header class="section__head section__head--center">
           <div>
-            <p class="eyebrow reveal">Доставка</p>
+            <p class="eyebrow reveal">Самовывоз</p>
             <h2 class="section__title reveal">Предзаказ <em>и самовывоз</em></h2>
           </div>
         </header>
@@ -320,6 +342,19 @@
         <a class="footer__phone" href="tel:+79204274444">+7 (920) 427-44-44</a>
         <p class="footer__addr">Воронеж, ул. Плехановская, 6</p>
         <p class="footer__hours">Ежедневно с 11:00 до 23:00</p>
+
+        <ul class="footer__socials" aria-label="Соцсети ресторана">
+          <li>
+            <a class="social-link" href="https://t.me/suliko_belucci" target="_blank" rel="noopener noreferrer" aria-label="Telegram ресторана Suliko Belucci">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://vk.com/suliko_belucci" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте ресторана Suliko Belucci">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
 
       <nav class="footer__nav" aria-label="Информация">
