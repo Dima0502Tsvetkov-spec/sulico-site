@@ -23,7 +23,7 @@
 
   --container: 1280px;
   --pad: clamp(20px, 5vw, 56px);
-  --section: clamp(72px, 9vw, 148px);
+  --section: clamp(88px, 10vw, 164px);
   --radius: 3px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -160,21 +160,16 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: rgba(244, 239, 230, 0.5);
   margin-bottom: 18px;
 }
 
 .eyebrow::before {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-  flex: none;
+  content: none;
 }
 
 .section__head {
@@ -221,27 +216,24 @@ button { cursor: pointer; }
 }
 
 .btn--gold {
-  background: linear-gradient(135deg, var(--gold-hi), var(--gold));
-  color: #17120b;
-  box-shadow: 0 10px 30px -18px rgba(201, 162, 94, 0.9);
+  background: var(--gold);
+  color: #14100b;
 }
 
 .btn--gold:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 38px -18px rgba(201, 162, 94, 0.85);
+  background: var(--gold-hi);
 }
 
 .btn--ghost {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.22);
   color: var(--text);
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(6px);
+  background: transparent;
 }
 
 .btn--ghost:hover {
-  border-color: rgba(201, 162, 94, 0.6);
-  color: var(--gold-hi);
-  background: rgba(201, 162, 94, 0.07);
+  border-color: var(--gold);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .btn--sm { padding: 12px 20px; font-size: 0.8rem; }
@@ -587,16 +579,15 @@ button { cursor: pointer; }
   align-items: center;
   gap: 10px;
   margin-top: clamp(20px, 2.6vw, 28px);
-  padding: 11px 18px;
-  border: 1px solid rgba(201, 162, 94, 0.4);
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: rgba(11, 10, 9, 0.45);
-  backdrop-filter: blur(6px);
-  font-size: 0.76rem;
-  font-weight: 600;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(244, 239, 230, 0.82);
+  color: rgba(244, 239, 230, 0.62);
 }
 
 .hero__hours-dot {
@@ -741,12 +732,11 @@ button { cursor: pointer; }
 
 .about__quote {
   margin: clamp(22px, 2.6vw, 30px) 0 0;
-  padding: 14px 20px;
-  border-left: 2px solid var(--gold);
-  background: linear-gradient(90deg, rgba(201, 162, 94, 0.09), transparent 72%);
+  padding: 4px 0 4px 18px;
+  border-left: 1px solid rgba(201, 162, 94, 0.55);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-size: clamp(1.3rem, 1.9vw, 1.55rem);
   line-height: 1.3;
   color: var(--gold-hi);
 }
@@ -1414,11 +1404,11 @@ button { cursor: pointer; }
   padding: clamp(24px, 3vw, 42px);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), transparent 55%), var(--panel);
-  transition: border-color 0.45s var(--ease), transform 0.5s var(--ease);
+  background: var(--panel);
+  transition: border-color 0.45s var(--ease);
 }
 
-.preorder__card:hover { border-color: rgba(201, 162, 94, 0.35); transform: translateY(-4px); }
+.preorder__card:hover { border-color: rgba(201, 162, 94, 0.3); }
 
 .preorder__icon {
   display: grid;
@@ -2193,7 +2183,7 @@ body.has-cookie .footer__bottom { padding-bottom: 104px; }
   padding: 18px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(201, 162, 94, 0.1), transparent 60%), var(--panel);
+  background: var(--panel);
 }
 
 .lunch-note__eyebrow {
@@ -2226,4 +2216,34 @@ body.has-cookie .footer__bottom { padding-bottom: 104px; }
   .lunch-note .btn { align-self: flex-start; }
   .hero__hours { font-size: 0.68rem; letter-spacing: 0.1em; padding: 10px 14px; }
   .lunch-note__text { font-size: 0.78rem; }
+}
+/* -------------------------------------------- мобильная панель действий --- */
+
+.mobile-bar { display: none; }
+
+@media (max-width: 620px) {
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+
+  .mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 130;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-soft);
+    background: rgba(11, 10, 9, 0.94);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-bar .btn {
+    flex: 1 1 0;
+    padding: 12px 14px;
+    font-size: 0.78rem;
+    min-height: 44px;
+  }
+
+  .cookie { bottom: calc(74px + env(safe-area-inset-bottom)); }
 }
