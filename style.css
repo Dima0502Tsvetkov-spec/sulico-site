@@ -1374,14 +1374,23 @@ button { cursor: pointer; }
   overflow: hidden;
 }
 
-.booking__scheme-frame img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
+.scheme-stage {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  aspect-ratio: 1063 / 1415;
+  transform-origin: center;
   transition: transform 0.9s var(--ease-out);
 }
 
-.booking__scheme-frame:hover img { transform: scale(1.03); }
+.booking__scheme-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.booking__scheme-frame:hover .scheme-stage { transform: scale(1.03); }
 
 .booking__scheme-frame:focus-within { border-color: var(--gold); }
 
@@ -1390,6 +1399,110 @@ button { cursor: pointer; }
   color: var(--muted-2);
   font-size: 0.76rem;
   text-align: center;
+}
+
+/* ---------------------------------------- интерактивная схема залов --- */
+
+.scheme-hots {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.scheme-hot {
+  position: absolute;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--gold-hi);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+/* невидимое расширение области нажатия для пальца */
+.scheme-hot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.scheme-hot:hover {
+  border-color: rgba(201, 162, 94, 0.75);
+  background: rgba(201, 162, 94, 0.14);
+}
+
+.scheme-hot:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 2px;
+  background: rgba(201, 162, 94, 0.14);
+}
+
+.scheme-hot.is-selected {
+  border: 2px solid var(--gold-hi);
+  background: rgba(201, 162, 94, 0.22);
+}
+
+.scheme-hot__num {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border: 1px solid var(--gold-hi);
+  border-radius: 999px;
+  background: rgba(11, 10, 9, 0.92);
+  color: var(--gold-hi);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+
+.scheme-hot.is-selected .scheme-hot__num { opacity: 1; }
+
+.scheme-pick {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.scheme-pick__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.scheme-pick__hint {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.scheme-pick__status {
+  margin-top: 6px;
+  color: var(--gold-hi);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.scheme-pick__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 /* ------------------------------------------------- предзаказ и самовывоз --- */
@@ -2246,4 +2359,51 @@ body.has-cookie .footer__bottom { padding-bottom: 104px; }
   }
 
   .cookie { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+/* --------------------------------------------------- соцсети в подвале --- */
+
+.footer__socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  transition:
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.social-link:hover {
+  color: var(--gold-hi);
+  border-color: var(--gold);
+  background: rgba(201, 162, 94, 0.08);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 2px;
+  color: var(--gold-hi);
+}
+
+.social-link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 620px) {
+  .scheme-pick { padding: 16px; }
+  .scheme-pick__actions .btn { flex: 1 1 auto; }
 }
