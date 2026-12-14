@@ -44,7 +44,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">К основному контенту</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ======================= ШАПКА ======================= -->
   <header class="header" id="header">
@@ -106,11 +105,8 @@
     <section class="hero" id="top">
       <div class="hero__slides" aria-hidden="true">
         <div class="hero__slide is-active" style="background-image:url('images/hero-1-sm.webp')"></div>
-        <div class="hero__slide" data-bg="images/hero-2-sm.webp"></div>
-        <div class="hero__slide" data-bg="images/hero-3-sm.webp"></div>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
-      <div class="hero__glow" id="heroGlow" aria-hidden="true"></div>
 
       <div class="hero__inner container">
         <p class="hero__eyebrow">
@@ -140,28 +136,7 @@
           Ежедневно с 11:00 до 23:00
         </p>
       </div>
-
-      <aside class="hero__aside">
-        <button class="hero__dots" type="button" aria-label="Переключить фон">
-          <span class="hero__dot-btn is-active" data-slide="0"></span>
-          <span class="hero__dot-btn" data-slide="1"></span>
-          <span class="hero__dot-btn" data-slide="2"></span>
-        </button>
-      </aside>
-
-      <a class="hero__scroll" href="#about" aria-label="Прокрутить вниз">
-        <span class="hero__scroll-line" aria-hidden="true"></span>
-        <span class="hero__scroll-text">Листайте</span>
-      </a>
     </section>
-
-    <!-- ======================= БЕГУЩАЯ СТРОКА ======================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Хинкали</span><i></i><span>Хачапури</span><i></i><span>Пицца</span><i></i><span>Блюда на гриле</span><i></i><span>Салаты</span><i></i><span>Супы</span><i></i><span>Десерты</span><i></i><span>Настойки</span><i></i><span>Бизнес-ланч</span><i></i><span>Бар</span><i></i>
-        <span>Хинкали</span><i></i><span>Хачапури</span><i></i><span>Пицца</span><i></i><span>Блюда на гриле</span><i></i><span>Салаты</span><i></i><span>Супы</span><i></i><span>Десерты</span><i></i><span>Настойки</span><i></i><span>Бизнес-ланч</span><i></i><span>Бар</span><i></i>
-      </div>
-    </div>
 
     <!-- ======================= О НАС / ИНТЕРЬЕР ======================= -->
     <section class="section about" id="about">
@@ -186,7 +161,6 @@
           <figure class="about__shot about__shot--small reveal">
             <img class="js-lazy"  alt="Открытая летняя веранда ресторана на улице Плехановской" width="1600" height="985" decoding="async" data-src="images/hero-3-sm.webp">
           </figure>
-          <span class="about__frame" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -402,7 +376,12 @@
   </div>
 
   <!-- ======================= КУКИ ======================= -->
-  <div class="cookie" id="cookie" hidden>
+  <!-- мобильная панель быстрых действий -->
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a class="btn btn--ghost btn--sm" href="tel:+79204274444">Позвонить</a>
+    <a class="btn btn--gold btn--sm" href="#booking">Забронировать стол</a>
+  </nav>
+<div class="cookie" id="cookie" hidden>
     <p class="cookie__text">Мы используем куки для наилучшего представления нашего сайта.</p>
     <button class="btn btn--gold btn--sm" type="button" id="cookieAccept">Согласен, больше не показывать</button>
   </div>
