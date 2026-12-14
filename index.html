@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0a09">
+  <title>Ресторан Suliko Belucci — грузинская и итальянская кухня в Воронеже</title>
+  <meta name="description" content="Грузинская и итальянская кухня. Доставка еды. Вкуснейшие хинкали и хачапури, пицца и салаты! Ресторан и открытая веранда в центре Воронежа, ул. Плехановская, 6. Ежедневно с 11:00 до 23:00.">
+  <meta name="keywords" content="доставка, еда, хинкали, хачапури, пицца, ресторан, воронеж">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Suliko Belucci — ресторан грузинской и итальянской кухни">
+  <meta property="og:description" content="Ресторан и открытая веранда. Воронеж, ул. Плехановская, 6. Бронирование столов: +7 (920) 427-44-44">
+  <meta property="og:image" content="images/hero-1.jpg">
+  <meta property="og:locale" content="ru_RU">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0a09'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23c9a25e' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+
+  <link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="preload" as="image" href="images/hero-1-sm.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Suliko Belucci",
+    "servesCuisine": ["Грузинская", "Итальянская"],
+    "telephone": "+7 (920) 427-44-44",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Плехановская, 6",
+      "addressLocality": "Воронеж",
+      "postalCode": "394018",
+      "addressCountry": "RU"
+    },
+    "image": "images/hero-1.webp",
+    "openingHours": ["Mo-Su 11:00-23:00"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К основному контенту</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ======================= ШАПКА ======================= -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a class="brand" href="#top" aria-label="Suliko Belucci — в начало страницы">
+        <span class="brand__mark" aria-hidden="true">SB</span>
+        <span class="brand__text">
+          <span class="brand__name">Suliko Belucci</span>
+          <span class="brand__sub">грузинская · итальянская кухня</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#menu">Меню</a></li>
+          <li><a class="nav__link" href="#lunch">Бизнес-ланч</a></li>
+          <li><a class="nav__link" href="#about">О нас</a></li>
+          <li><a class="nav__link" href="#gallery">Интерьер</a></li>
+          <li><a class="nav__link" href="#booking">Бронирование</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+79204274444">
+          <span class="header__phone-value">+7 (920) 427-44-44</span>
+        </a>
+        <a class="btn btn--gold btn--sm header__cta" href="#booking">Забронировать</a>
+        <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= МОБИЛЬНОЕ МЕНЮ ======================= -->
+  <div class="drawer" id="drawer" aria-hidden="true" aria-label="Меню навигации" role="dialog" aria-modal="true" hidden>
+    <div class="drawer__top container">
+      <span class="brand__name">Suliko Belucci</span>
+      <button class="drawer__close" type="button" id="drawerClose" aria-label="Закрыть меню">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </button>
+    </div>
+    <nav class="drawer__nav container" aria-label="Мобильная навигация">
+      <a href="#menu">Меню</a>
+      <a href="#lunch">Бизнес-ланч</a>
+      <a href="#about">О нас</a>
+      <a href="#gallery">Интерьер</a>
+      <a href="#booking">Бронирование</a>
+      <a href="#preorder">Предзаказ и самовывоз</a>
+    </nav>
+    <div class="drawer__foot container">
+      <a class="drawer__phone" href="tel:+79204274444">+7 (920) 427-44-44</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ======================= ПЕРВЫЙ ЭКРАН ======================= -->
+    <section class="hero" id="top">
+      <div class="hero__slides" aria-hidden="true">
+        <div class="hero__slide is-active" style="background-image:url('images/hero-1-sm.webp')"></div>
+        <div class="hero__slide" data-bg="images/hero-2-sm.webp"></div>
+        <div class="hero__slide" data-bg="images/hero-3-sm.webp"></div>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__glow" id="heroGlow" aria-hidden="true"></div>
+
+      <div class="hero__inner container">
+        <p class="hero__eyebrow">
+          <span>Воронеж</span>
+          <span class="hero__dot" aria-hidden="true"></span>
+          <span>Плехановская, 6</span>
+        </p>
+
+        <h1 class="hero__title">
+          <span class="hero__title-a">Ресторан</span>
+          <span class="hero__title-b"><em>грузинской</em></span>
+          <span class="hero__title-c">и итальянской кухни</span>
+        </h1>
+
+        <p class="hero__lead">Ресторан и открытая веранда.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="#booking">
+            Забронировать стол
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#menu">Смотреть меню</a>
+        </div>
+
+        <p class="hero__hours">
+          <span class="hero__hours-dot" aria-hidden="true"></span>
+          Ежедневно с 11:00 до 23:00
+        </p>
+      </div>
+
+      <aside class="hero__aside">
+        <button class="hero__dots" type="button" aria-label="Переключить фон">
+          <span class="hero__dot-btn is-active" data-slide="0"></span>
+          <span class="hero__dot-btn" data-slide="1"></span>
+          <span class="hero__dot-btn" data-slide="2"></span>
+        </button>
+      </aside>
+
+      <a class="hero__scroll" href="#about" aria-label="Прокрутить вниз">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+        <span class="hero__scroll-text">Листайте</span>
+      </a>
+    </section>
+
+    <!-- ======================= БЕГУЩАЯ СТРОКА ======================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Хинкали</span><i></i><span>Хачапури</span><i></i><span>Пицца</span><i></i><span>Блюда на гриле</span><i></i><span>Салаты</span><i></i><span>Супы</span><i></i><span>Десерты</span><i></i><span>Настойки</span><i></i><span>Бизнес-ланч</span><i></i><span>Бар</span><i></i>
+        <span>Хинкали</span><i></i><span>Хачапури</span><i></i><span>Пицца</span><i></i><span>Блюда на гриле</span><i></i><span>Салаты</span><i></i><span>Супы</span><i></i><span>Десерты</span><i></i><span>Настойки</span><i></i><span>Бизнес-ланч</span><i></i><span>Бар</span><i></i>
+      </div>
+    </div>
+
+    <!-- ======================= О НАС / ИНТЕРЬЕР ======================= -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text">
+          <p class="eyebrow reveal">О нас</p>
+          <h2 class="section__title reveal">Эклектика <em>двух стран</em></h2>
+          <p class="section__lead reveal">Уют домашней летней веранды. Здесь Вы можете отдохнуть в приятной компании, насладиться вкусом традиционной итальянской и грузинской кухни, выпить бокал хорошего вина.</p>
+          <blockquote class="about__quote reveal">Мы ждем Вас!</blockquote>
+
+          <ul class="chips reveal" aria-label="Особенности ресторана">
+            <li class="chip">Грузинская кухня</li>
+            <li class="chip">Итальянская кухня</li>
+            <li class="chip">Открытая веранда</li>
+          </ul>
+        </div>
+
+        <div class="about__media">
+          <figure class="about__shot reveal">
+            <img class="js-lazy"  alt="Зал ресторана Suliko Belucci: бархатные диваны и тёплый свет" width="1600" height="1067" decoding="async" data-src="images/interior-1-sm.webp">
+          </figure>
+          <figure class="about__shot about__shot--small reveal">
+            <img class="js-lazy"  alt="Открытая летняя веранда ресторана на улице Плехановской" width="1600" height="985" decoding="async" data-src="images/hero-3-sm.webp">
+          </figure>
+          <span class="about__frame" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= МЕНЮ ======================= -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <header class="section__head">
+          <div>
+            <p class="eyebrow reveal">Меню</p>
+            <h2 class="section__title reveal">От холодных закусок <em>до десертов</em></h2>
+          </div>
+          <p class="section__note reveal">Ассортимент и цены ресторана. Выберите раздел — откроется список блюд.</p>
+        </header>
+
+        <aside class="lunch-note reveal" aria-label="Бизнес-ланч">
+          <div class="lunch-note__body">
+            <p class="lunch-note__eyebrow">Бизнес-ланч</p>
+            <p class="lunch-note__title">По будням с 12:00 до 15:00</p>
+            <p class="lunch-note__text">2 блюда — 645 ₽ · 3 блюда — 699 ₽ · В ланч входит чай или морс собственного приготовления</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="lunchOpen">Меню ланча</button>
+        </aside>
+
+        <span class="menu__anchor" id="lunch" aria-hidden="true"></span>
+        <div class="menu__tabs" id="menuTabs" role="tablist" aria-label="Разделы меню"></div>
+
+        <div class="menu__panel" id="menuPanel" role="tabpanel" aria-labelledby="tab-coldeat" aria-live="polite">
+          <noscript>
+            <p class="menu__fallback">Для просмотра меню с ценами включите JavaScript или позвоните нам: +7 (920) 427-44-44</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ГАЛЕРЕЯ ======================= -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <header class="section__head">
+          <div>
+            <p class="eyebrow reveal">Интерьер</p>
+            <h2 class="section__title reveal">Атмосфера <em>зала</em></h2>
+          </div>
+          <p class="section__note reveal">Восемь кадров из зала, бара и с летней веранды.</p>
+        </header>
+
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--wide reveal js-lb" data-src="images/interior-1.webp" data-title="Общий зал" data-caption="Эклектика двух стран, уют домашней летней веранды.">
+            <img class="js-lazy"  alt="Общий зал ресторана с бархатными диванами" width="1600" height="1067" decoding="async" data-src="images/interior-1.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Общий зал"></button>
+          </figure>
+
+          <figure class="gallery__item reveal js-lb" data-src="images/hero-1.webp" data-title="Барная стойка" data-caption="Оцените старания наших барменов!">
+            <img class="js-lazy"  alt="Барная стойка с подсветкой и бутылками" width="1600" height="1067" decoding="async" data-src="images/hero-1.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Барная стойка"></button>
+          </figure>
+
+          <figure class="gallery__item reveal js-lb" data-src="images/interior-3.webp" data-title="Зал у окна" data-caption="Здесь Вы можете отдохнуть в приятной компании.">
+            <img class="js-lazy"  alt="Столики у панорамного окна в зале ресторана" width="1600" height="1067" decoding="async" data-src="images/interior-3.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Зал у окна"></button>
+          </figure>
+
+          <figure class="gallery__item gallery__item--big reveal js-lb" data-src="images/hero-3.webp" data-title="Открытая веранда" data-caption="Ресторан и открытая веранда на Плехановской.">
+            <img class="js-lazy"  alt="Летняя веранда ресторана на улице" width="1600" height="985" decoding="async" data-src="images/hero-3.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Открытая веранда"></button>
+          </figure>
+
+          <figure class="gallery__item reveal js-lb" data-src="images/interior-4.webp" data-title="Зал с зеленью" data-caption="Тёплый свет и живые растения в интерьере.">
+            <img class="js-lazy"  alt="Зал ресторана с живыми растениями и мягким светом" width="1600" height="1097" decoding="async" data-src="images/interior-4.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Зал с зеленью"></button>
+          </figure>
+
+          <figure class="gallery__item reveal js-lb" data-src="images/interior-5.webp" data-title="Столик на двоих" data-caption="Предварительно выберите максимально подходящий для Вас столик.">
+            <img class="js-lazy"  alt="Столик на двоих у стены с зеркалами" width="1600" height="1067" decoding="async" data-src="images/interior-5.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Столик на двоих"></button>
+          </figure>
+
+          <figure class="gallery__item reveal js-lb" data-src="images/hero-2.webp" data-title="Столики у окна" data-caption="Насладитесь вкусом традиционной итальянской и грузинской кухни.">
+            <img class="js-lazy"  alt="Столики с абажурами у окна" width="1600" height="1067" decoding="async" data-src="images/hero-2.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Столики у окна"></button>
+          </figure>
+
+          <figure class="gallery__item reveal js-lb" data-src="images/interior-7.webp" data-title="Диванная зона" data-caption="Диванная зона в глубине зала — для больших компаний.">
+            <img class="js-lazy"  alt="Диванная зона в глубине зала" width="1600" height="1119" decoding="async" data-src="images/interior-7.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть фотографию: Диванная зона"></button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= БРОНИРОВАНИЕ + СХЕМА ======================= -->
+    <section class="section booking" id="booking">
+      <div class="container booking__grid">
+        <div class="booking__text">
+          <p class="eyebrow reveal">Бронирование столов</p>
+          <h2 class="section__title reveal">Назовите номер <em>стола</em></h2>
+          <p class="section__lead reveal">При бронировании предварительно выберите максимально подходящий для Вас столик.</p>
+          <p class="section__lead reveal">Для вашего удобства мы разместили схему залов с номерами столов.</p>
+          <p class="booking__call reveal">Просто назовите номер понравившегося вам стола администратору по телефону:</p>
+          <a class="booking__phone reveal" href="tel:+79204274444">+7 (920) 427-44-44</a>
+          <a class="btn btn--gold reveal" href="tel:+79204274444">Позвонить и забронировать</a>
+        </div>
+
+        <figure class="booking__scheme reveal">
+          <div class="booking__scheme-frame js-lb" data-src="images/hall-scheme.webp" data-title="Схема залов" data-caption="Схема залов с номерами столов: 1-й зал, 2-й зал, веранда.">
+            <img class="js-lazy"  alt="Схема залов ресторана с номерами столов" width="1600" height="1600" decoding="async" data-src="images/hall-scheme.webp">
+            <button class="gallery__hit" type="button" aria-label="Открыть схему залов крупнее"></button>
+          </div>
+          <figcaption class="booking__caption">Схема залов с номерами столов — нажмите, чтобы увеличить</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================= ПРЕДЗАКАЗ И САМОВЫВОЗ ======================= -->
+    <section class="section preorder" id="preorder">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <div>
+            <p class="eyebrow reveal">Доставка</p>
+            <h2 class="section__title reveal">Предзаказ <em>и самовывоз</em></h2>
+          </div>
+        </header>
+
+        <div class="preorder__grid">
+          <article class="preorder__card reveal">
+            <span class="preorder__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6.5 3.5h11l1.2 13.2a2.4 2.4 0 0 1-2.4 2.6H7.7a2.4 2.4 0 0 1-2.4-2.6L6.5 3.5Z" stroke="currentColor" stroke-width="1.3"/><path d="M9 7.5h6M9.5 11h5M10 14.5h4" stroke="currentColor" stroke-width="1.3"/></svg>
+            </span>
+            <h3>Предзаказ по телефону:</h3>
+            <a class="preorder__phone" href="tel:+79204274444">+7 (920) 427-44-44</a>
+            <p>Готовим к вашему приезду. Позвоните, назовите блюда и время — всё будет ждать вас.</p>
+          </article>
+
+          <article class="preorder__card reveal">
+            <span class="preorder__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.3"/></svg>
+            </span>
+            <h3>Самовывоз предзаказа по адресу:</h3>
+            <p class="preorder__addr">Воронеж, ул. Плехановская, 6</p>
+            <a class="preorder__link" href="https://yandex.ru/maps/?text=Воронеж%2C%20улица%20Плехановская%2C%206" target="_blank" rel="noopener">
+              Открыть на карте
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= ПОДВАЛ ======================= -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo js-lazy"  alt="Логотип Suliko Belucci" width="300" height="172" data-src="images/logo.png">
+        <p class="footer__tagline">Ресторан грузинской и итальянской кухни. Ресторан и открытая веранда в центре Воронежа.</p>
+        <a class="footer__phone" href="tel:+79204274444">+7 (920) 427-44-44</a>
+        <p class="footer__addr">Воронеж, ул. Плехановская, 6</p>
+        <p class="footer__hours">Ежедневно с 11:00 до 23:00</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Информация">
+        <p class="footer__col-title">Информация</p>
+        <a href="#preorder">Предзаказ и самовывоз</a>
+        <a href="https://suliko-belucci.ru/policy" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+      </nav>
+
+      <div class="footer__legal">
+        <p class="footer__col-title">Реквизиты</p>
+        <p>ООО «Сулико»</p>
+        <p>394018, г. Воронеж, ул. Плехановская, д. 6, пом. 31/1, офис 2</p>
+        <p>ОГРН 1193668029169<br>ИНН 3666238280<br>КПП 366601001</p>
+      </div>
+    </div>
+
+    <div class="container footer__age">
+      <p class="footer__age-badge" aria-hidden="true">18+</p>
+      <div class="footer__age-text">
+        <p class="footer__age-title">ВНИМАНИЕ!</p>
+        <p>Сайт содержит информацию, не рекомендованную для лиц, не достигших совершеннолетнего возраста. Алкоголь противопоказан лицам до 18 лет, беременным и кормящим женщинам, лицам с заболеваниями центральной нервной системы и органов пищеварения.</p>
+        <p>Содержащаяся на сайте справочная информация об ассортименте алкогольной продукции не является предложением о приобретении и доводится до сведения посетителей в соответствии с требованиями закона РФ от 07.02.1992 № 2300-1 «О защите прав потребителей» и Федерального закона от 28.12.2009 № 38- ФЗ «Об основах государственного регулирования торговой деятельности в Российской Федерации с учетом ограничений, установленных Федеральным законом от 13.03.2006 № 38- ФЗ «О рекламе» (в редакции Федерального закона от 27.07.2012 № 119- ФЗ).</p>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> ООО «Сулико». Suliko Belucci</p>
+      <p class="footer__made">Сайт-лендинг ресторана грузинской и итальянской кухни</p>
+    </div>
+  </footer>
+
+  <!-- ======================= ЛАЙТБОКС ======================= -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр фотографии" hidden>
+    <div class="lb__backdrop" data-lb-close></div>
+    <button class="lb__btn lb__close" type="button" data-lb-close aria-label="Закрыть галерею">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <button class="lb__btn lb__nav lb__prev" type="button" data-lb-prev aria-label="Предыдущая фотография">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M13 4l-7 7 7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <figure class="lb__figure">
+      <div class="lb__imgwrap">
+        <img class="lb__img" id="lbImg" src="" alt="">
+      </div>
+      <figcaption class="lb__caption">
+        <span class="lb__title" id="lbTitle"></span>
+        <span class="lb__text" id="lbText"></span>
+      </figcaption>
+    </figure>
+    <button class="lb__btn lb__nav lb__next" type="button" data-lb-next aria-label="Следующая фотография">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M9 4l7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <p class="lb__counter" id="lbCounter" aria-hidden="true"></p>
+  </div>
+
+  <!-- ======================= КУКИ ======================= -->
+  <div class="cookie" id="cookie" hidden>
+    <p class="cookie__text">Мы используем куки для наилучшего представления нашего сайта.</p>
+    <button class="btn btn--gold btn--sm" type="button" id="cookieAccept">Согласен, больше не показывать</button>
+  </div>
+
+  <button class="totop" id="toTop" type="button" aria-label="Вернуться к началу страницы" hidden>
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+  </button>
+
+  <script src="menu-data.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
