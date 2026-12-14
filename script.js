@@ -685,6 +685,7 @@
 
   // триггеры собираются на лету: меню перерисовывается при смене раздела
   document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest(".scheme-hot")) return;
     var trigger = event.target.closest ? event.target.closest(".js-lb") : null;
     if (!trigger || !lb) return;
     event.preventDefault();
@@ -730,7 +731,172 @@
     if (event.key === "ArrowRight") { event.preventDefault(); lbStep(1); }
   });
 
-  /* ------------------------------------------- 8. форма бронирования --- */
+  /* ------------------------------------- 8. интерактивная схема залов --- */
+
+  // Прямоугольники столов на схеме images/hall-scheme.webp (1063×1415),
+  // в процентах от ширины и высоты картинки: x, y — левый верхний угол, w, h — размеры.
+  // Для ручной подгонки откройте страницу с #calibrate и кликните по схеме —
+  // в консоли браузера появится строка «[схема] x: …%, y: …%».
+  var SCHEME_TABLES = [
+    { id: "1", x: 28.32, y: 77.46, w: 8.65, h: 6.50 },
+    { id: "2", x: 14.39, y: 74.28, w: 8.75, h: 9.61 },
+    { id: "3", x: 27.75, y: 51.94, w: 8.65, h: 6.50 },
+    { id: "4", x: 27.66, y: 62.40, w: 8.75, h: 6.43 },
+    { id: "5", x: 63.59, y: 77.81, w: 8.65, h: 6.43 },
+    { id: "6", x: 78.55, y: 74.63, w: 8.65, h: 9.61 },
+    { id: "7", x: 78.36, y: 67.63, w: 8.75, h: 6.43 },
+    { id: "8", x: 78.36, y: 60.57, w: 8.65, h: 6.50 },
+    { id: "9", x: 78.36, y: 50.25, w: 8.75, h: 9.61 },
+    { id: "10", x: 78.36, y: 38.73, w: 8.75, h: 9.61 },
+    { id: "11", x: 78.36, y: 28.20, w: 8.65, h: 9.68 },
+    { id: "12", x: 78.55, y: 20.35, w: 8.75, h: 6.50 },
+    { id: "13", x: 58.14, y: 20.35, w: 8.65, h: 6.50 },
+    { id: "14", x: 34.15, y: 20.49, w: 8.65, h: 6.50 },
+    { id: "15", x: 34.15, y: 28.41, w: 8.65, h: 6.50 },
+    { id: "16", x: 45.06, y: 35.55, w: 8.65, h: 6.50 },
+    { id: "B1", x: 11.01, y: 86.93, w: 8.75, h: 9.61 },
+    { id: "B2", x: 21.26, y: 87.00, w: 8.65, h: 9.61 },
+    { id: "B3", x: 32.08, y: 86.93, w: 8.75, h: 9.61 },
+    { id: "B4", x: 63.59, y: 86.93, w: 8.75, h: 9.61 },
+    { id: "B5", x: 78.65, y: 86.93, w: 8.65, h: 9.61 }
+  ];
+
+  var schemeFrame = $(".booking__scheme-frame");
+  var schemeStage = $(".scheme-stage");
+  var schemeHots = $("#schemeHots");
+  var schemePick = $("#schemePick");
+  var schemePickTitle = $("#schemePickTitle");
+  var schemeCopy = $("#schemeCopy");
+  var schemeCopyStatus = $("#schemeCopyStatus");
+  var schemeReset = $("#schemeReset");
+  var schemeSelected = null;
+  var schemeCopyTimer = null;
+
+  function schemeSet(id) {
+    schemeSelected = id;
+
+    $$(".scheme-hot", schemeHots || document).forEach(function (btn) {
+      var on = btn.getAttribute("data-id") === id;
+      btn.classList.toggle("is-selected", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    if (!schemePick) return;
+
+    if (id) {
+      schemePickTitle.textContent = "Вы выбрали стол № " + id;
+      schemeCopyStatus.textContent = "";
+      if (schemeCopy) schemeCopy.textContent = "Скопировать номер стола";
+      schemePick.hidden = false;
+    } else {
+      schemePick.hidden = true;
+      schemeCopyStatus.textContent = "";
+      if (schemeCopy) schemeCopy.textContent = "Скопировать номер стола";
+    }
+  }
+
+  function schemeClear() { schemeSet(null); }
+
+  function schemeCopyFallback(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.left = "-1000px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  if (schemeHots) {
+    // небольшой запас вокруг рамки стола, чтобы было проще попасть пальцем
+    var SCHEME_PAD = 0.3;
+
+    SCHEME_TABLES.forEach(function (table) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "scheme-hot";
+      btn.setAttribute("data-id", table.id);
+      btn.setAttribute("aria-label", "Стол № " + table.id);
+      btn.setAttribute("aria-pressed", "false");
+      btn.style.left = (table.x - SCHEME_PAD) + "%";
+      btn.style.top = (table.y - SCHEME_PAD) + "%";
+      btn.style.width = (table.w + SCHEME_PAD * 2) + "%";
+      btn.style.height = (table.h + SCHEME_PAD * 2) + "%";
+
+      var badge = document.createElement("span");
+      badge.className = "scheme-hot__num";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = "№ " + table.id;
+      btn.appendChild(badge);
+
+      btn.addEventListener("click", function () {
+        schemeSet(schemeSelected === table.id ? null : table.id);
+      });
+
+      schemeHots.appendChild(btn);
+    });
+  }
+
+  if (schemeCopy) {
+    schemeCopy.addEventListener("click", function () {
+      if (!schemeSelected) return;
+      var text = "Стол № " + schemeSelected;
+
+      function done(ok) {
+        if (ok) {
+          schemeCopyStatus.textContent = "Номер стола скопирован.";
+          schemeCopy.textContent = "Скопировано";
+          if (schemeCopyTimer) window.clearTimeout(schemeCopyTimer);
+          schemeCopyTimer = window.setTimeout(function () {
+            schemeCopy.textContent = "Скопировать номер стола";
+          }, 2200);
+        } else {
+          schemeCopyStatus.textContent = "Не удалось скопировать автоматически — выделите номер и скопируйте вручную.";
+          if (window.getSelection && schemePickTitle) {
+            var range = document.createRange();
+            range.selectNodeContents(schemePickTitle);
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        }
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }, function () {
+          done(schemeCopyFallback(text));
+        });
+      } else {
+        done(schemeCopyFallback(text));
+      }
+    });
+  }
+
+  if (schemeReset) schemeReset.addEventListener("click", schemeClear);
+
+  // Режим калибровки: страница с #calibrate, клик по схеме — координаты в консоль.
+  // Хэш проверяется на каждый клик, поэтому режим включается и без перезагрузки.
+  if (schemeFrame && schemeStage) {
+    schemeFrame.addEventListener("click", function (event) {
+      if (window.location.hash !== "#calibrate") return;
+      var rect = schemeStage.getBoundingClientRect();
+      var x = ((event.clientX - rect.left) / rect.width) * 100;
+      var y = ((event.clientY - rect.top) / rect.height) * 100;
+      if (x < 0 || x > 100 || y < 0 || y > 100) return;
+      console.log("[схема] x: " + x.toFixed(2) + "%, y: " + y.toFixed(2) + "%");
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+  }
+
+  /* ------------------------------------------- 9. форма бронирования --- */
 
   var form = $("#reserveForm");
   var success = $("#formSuccess");
@@ -921,7 +1087,7 @@
     }
   }
 
-  /* --------------------------------------------------------- 9. куки --- */
+  /* -------------------------------------------------------- 10. куки --- */
 
   var cookie = $("#cookie");
   var cookieAccept = $("#cookieAccept");
